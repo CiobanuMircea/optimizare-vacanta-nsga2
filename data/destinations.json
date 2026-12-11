@@ -1,0 +1,47 @@
+
+{
+  "destinations": [
+    {
+      "name": "Roma",
+      "transport": 180,
+      "accommodation_per_night": 70,
+      "activities_per_day": 45,
+      "satisfaction": 9
+    },
+    {
+      "name": "Paris",
+      "transport": 220,
+      "accommodation_per_night": 110,
+      "activities_per_day": 60,
+      "satisfaction": 10
+    },
+    {
+      "name": "Praga",
+      "transport": 130,
+      "accommodation_per_night": 55,
+      "activities_per_day": 35,
+      "satisfaction": 8
+    },
+    {
+      "name": "Barcelona",
+      "transport": 200,
+      "accommodation_per_night": 85,
+      "activities_per_day": 50,
+      "satisfaction": 9
+    },
+    {
+      "name": "Budapesta",
+      "transport": 90,
+      "accommodation_per_night": 45,
+      "activities_per_day": 30,
+      "satisfaction": 7
+    },
+    {
+      "name": "Viena",
+      "transport": 120,
+      "accommodation_per_night": 90,
+      "activities_per_day": 40,
+      "satisfaction": 8
+    }
+  ]
+}
