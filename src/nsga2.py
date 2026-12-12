@@ -214,5 +214,13 @@ def nsga2(population_size=50, generations=100,
         population = new_population
 
     final_fronts = fast_non_dominated_sort(population)
+    unique_solutions = {}
 
-    return final_fronts[0]
+    for individual in final_fronts[0]:
+        key = (
+            individual.destination_index,
+            individual.days
+        )
+        unique_solutions[key] = individual
+
+    return list(unique_solutions.values())
