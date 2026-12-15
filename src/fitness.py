@@ -1,4 +1,4 @@
-
+#aici evaluam calitatea unei vacante
 from src.vacation import Vacation, load_destinations
 
 
@@ -16,7 +16,7 @@ def evaluate_vacation(vacation: Vacation):
     )
     rating = destination["satisfaction"]
     total_satisfaction = (
-        rating * days - 0.2 * (days - 1) ** 2
+        rating * days - 0.2 * (days - 1) ** 2 #scade satisfactie pe masura ce vacanta e mai lung
     )
     return total_cost, round(total_satisfaction, 2)
 

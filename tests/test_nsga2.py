@@ -1,5 +1,6 @@
 
 import src.nsga2 as nsga2_module
+import pytest
 
 from src.vacation import Vacation
 from src.fitness import evaluate_vacation
@@ -139,3 +140,85 @@ def test_filter_by_budget_empty():
     result = filter_by_budget(population, 1000)
 
     assert result == []
+
+@pytest.mark.parametrize(
+    "population_size, generations, mutation_rate",
+    [
+        (1, 100, 0.1),
+        (0, 100, 0.1),
+        (50, -1, 0.1),
+        (50, 100, -0.1),
+        (50, 100, 1.1),
+        (50, 100, float("nan")),
+        (50, 100, float("inf"))
+    ]
+)
+def test_invalid_nsga2_parameters(
+    population_size,
+    generations,
+    mutation_rate
+):
+    with pytest.raises(ValueError):
+        nsga2_module.nsga2(
+            population_size,
+            generations,
+            mutation_rate
+        )
+
+
+def test_valid_zero_generations():
+    result = nsga2_module.nsga2(
+        population_size=10,
+        generations=0,
+        mutation_rate=0.1
+    )
+
+    assert len(result) > 0
+
+
+def test_invalid_mutation_rate():
+    individual = Vacation(0, 7)
+
+    with pytest.raises(ValueError):
+        nsga2_module.mutation(individual, -0.5)
+
+
+
+def test_elitist_selection_preserves_best_front(monkeypatch):
+    first = object()
+    second = object()
+    third = object()
+    fourth = object()
+
+    def fake_sort(population):
+        return [
+            [first, second],
+            [third, fourth]
+        ]
+
+    def fake_crowding(front):
+        return {
+            id(individual): 1.0
+            for individual in front
+        }
+
+    monkeypatch.setattr(
+        nsga2_module,
+        "fast_non_dominated_sort",
+        fake_sort
+    )
+
+    monkeypatch.setattr(
+        nsga2_module,
+        "crowding_distance",
+        fake_crowding
+    )
+
+    selected = nsga2_module.select_next_generation(
+        [first, second, third, fourth],
+        1
+    )
+
+    assert len(selected) == 1
+    assert selected[0] is first
+
